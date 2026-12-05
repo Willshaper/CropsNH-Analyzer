@@ -53,8 +53,8 @@ public class StyleConfig {
     public static boolean showGrowthTicks = false;
 
     @Config.Order(6)
-    @Config.Comment("Compare a crop only with neighbors of the same crop. When every scanned neighbor is another crop (breeding spruce and getting oak), the Total line says incorrect species instead of upgrade. Turn off when crossbreeding for new crops.")
-    @Config.DefaultBoolean(true)
+    @Config.Comment("Compare a crop only with neighbors of the same crop. When every scanned neighbor is another crop (breeding spruce and getting oak), the Total line says incorrect species instead of upgrade. Leave off when crossbreeding for new crops.")
+    @Config.DefaultBoolean(false)
     @Config.Name("Same Species Only")
-    public static boolean sameSpeciesOnly = true;
+    public static boolean sameSpeciesOnly = false;
 }

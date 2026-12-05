@@ -4,6 +4,8 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.cultivate.cropsnhanalyzer.client.ConfigChangeHandler;
+import com.cultivate.cropsnhanalyzer.client.KeyHandler;
+import com.cultivate.cropsnhanalyzer.config.BreedingConfig;
 import com.cultivate.cropsnhanalyzer.config.LinesConfig;
 import com.cultivate.cropsnhanalyzer.config.StyleConfig;
 import com.cultivate.cropsnhanalyzer.waila.WailaPlugin;
@@ -42,6 +44,7 @@ public class CropsNHAnalyzer {
         try {
             ConfigurationManager.registerConfig(LinesConfig.class);
             ConfigurationManager.registerConfig(StyleConfig.class);
+            ConfigurationManager.registerConfig(BreedingConfig.class);
         } catch (ConfigException e) {
             LOG.error("failed to register the config, using defaults", e);
         }
@@ -57,6 +60,9 @@ public class CropsNHAnalyzer {
             FMLCommonHandler.instance()
                 .bus()
                 .register(new ConfigChangeHandler());
+            FMLCommonHandler.instance()
+                .bus()
+                .register(new KeyHandler());
         }
     }
 }

@@ -261,7 +261,7 @@ final class CropTooltip {
     }
 
     /** "5m 58s", or "5m 58s (28 growth ticks)" with growth ticks shown. */
-    private static String duration(int growthTicks) {
+    static String duration(int growthTicks) {
         String time = number(GrowthMath.formatDuration(GrowthMath.secondsFor(growthTicks)));
 
         return StyleConfig.showGrowthTicks ? time + translate("ticks", number(growthTicks)) : time;
@@ -282,16 +282,16 @@ final class CropTooltip {
             resistanceNeeded);
     }
 
-    private static String translate(String key, Object... args) {
+    static String translate(String key, Object... args) {
         return StatCollector.translateToLocalFormatted(LANG_PREFIX + key, args);
     }
 
-    private static String colored(EnumChatFormatting color, Object value) {
+    static String colored(EnumChatFormatting color, Object value) {
         return color.toString() + value + EnumChatFormatting.RESET;
     }
 
     /** A number in the color picked in the options. */
-    private static String number(Object value) {
+    static String number(Object value) {
         String code = StyleConfig.numberColor.code();
 
         return code.isEmpty() ? String.valueOf(value) : code + value + EnumChatFormatting.RESET;

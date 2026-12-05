@@ -1,6 +1,7 @@
 package com.cultivate.cropsnhanalyzer.client;
 
 import com.cultivate.cropsnhanalyzer.CropsNHAnalyzer;
+import com.cultivate.cropsnhanalyzer.config.BreedingConfig;
 import com.cultivate.cropsnhanalyzer.config.LinesConfig;
 import com.cultivate.cropsnhanalyzer.config.StyleConfig;
 import com.gtnewhorizon.gtnhlib.config.ConfigException;
@@ -21,6 +22,7 @@ public class ConfigChangeHandler {
         try {
             ConfigurationManager.registerConfig(LinesConfig.class);
             ConfigurationManager.registerConfig(StyleConfig.class);
+            ConfigurationManager.registerConfig(BreedingConfig.class);
         } catch (ConfigException e) {
             CropsNHAnalyzer.LOG.error("failed to reload the config", e);
         }

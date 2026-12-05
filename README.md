@@ -8,9 +8,9 @@ Look at a planted crop and Waila shows, under CropsNH's own lines:
 
 - **Total**: growth + gain + resistance (93 at most), against the best scanned crop on the 4 sides (the crops CropsNH
   breeds from): green "upgrade" when the total is higher, red when it's lower. A crop that spreads weeds is never called
-  an upgrade, whatever its total. Only neighbors of the same crop count; when every scanned neighbor is another crop
-  (breeding spruce and getting oak), it says "incorrect species" instead (*Same Species Only*, on by default; turn it
-  off when crossbreeding for new crops).
+  an upgrade, whatever its total. Turn on *Same Species Only* (off by default) to compare only with neighbors of the
+  same crop; when every scanned neighbor is another crop (breeding spruce and getting oak), it then says "incorrect
+  species" instead.
 - **Mature in**: the time left until the crop is fully grown, or a warning when it has too few nutrients to grow and
   will get sick.
 - **Weed warning**: a crop whose growth stat is above 24 (8 for Necrobloom) and whose resistance is below its growth
@@ -38,9 +38,37 @@ only show for scanned seeds, and only scanned neighbors are compared, the same w
 ones. The times assume water and fertilizer stay where they are (as they do under a Crop Manager); each growth tick
 uses up one of each.
 
+## Breeding prediction
+
+Look at an empty cross crop stick and Waila shows what can grow on it, worked out from the crops on its 4 sides the way
+CropsNH picks a new crop:
+
+![Waila tooltip of an empty cross crop stick](docs/breeding.png)
+
+- **Breeding**: the average time until something grows on the stick, and the chance that it's weeds while the stick
+  has no Weed-EX.
+- **Possible crops**: each crop that can grow here with its chance, highest first. Past *Max Crops Shown* (3) the rest
+  are summed up, like `+20 more (18%)`. A crop that can grow has everything it needs in place already; turn off *Hide
+  What's In Place* to see it anyway, in green, like `95% Coppon (T: Stone, B: Copper)`.
+
+Hold Shift for:
+
+![The same tooltip with Shift held](docs/breeding-shift.png)
+
+- **Blocked crops**: crops the parents could give that can't grow on this stick, grouped by what's missing, likeliest
+  first. `T:` is the topsoil and `B:` the block under the soil (sub-soil), in short form (`B: Iron` for a block of
+  iron). Crops on the wrong topsoil are grouped by the topsoil alone; once it's in place they split up by sub-soil,
+  light (more or less) and Crop Breeder only.
+- **Not ready**: parents that aren't grown far enough to breed yet, with their growth against what they need.
+- **New crop stats**: the growth, gain and resistance the listed crops can get, from the parents' stats and
+  fertilizer; one line when they all get the same.
+
+Turn it on or off in the options, or with the *Toggle Breeding Prediction* key (unbound by default; set it under
+Controls, CropsNH Analyzer).
+
 ## Options
 
-The mod list's *Config* button (or `config/cropsnhanalyzer.cfg`) has two pages:
+The mod list's *Config* button (or `config/cropsnhanalyzer.cfg`) has three pages:
 
 - **Tooltip Lines**: each line shows ALWAYS, only while Shift is held (SHIFT) or never (HIDDEN). Speed and time to
   mature share a line when they show in the same view; the warning for a crop that can't grow shows with whichever of
@@ -49,6 +77,9 @@ The mod list's *Config* button (or `config/cropsnhanalyzer.cfg`) has two pages:
   Stats line (growth, gain and resistance in the number color, green at the maximum of 31), the red growth stat, each
   source against the most it can give (like `14/28 biome`), red for sources that give nothing, growth tick counts
   next to the times, and Same Species Only.
+- **Breeding Prediction**: the prediction on or off, each of its lines ALWAYS, SHIFT or HIDDEN, how many lines each
+  list shows (*Max Crops Shown*, 3), *Hide What's In Place* (on by default; leaves out the blocks that are already
+  there, so only what's missing shows) and the `T` and `B` labels (any text, or empty for none).
 
 ## How it works
 
@@ -58,6 +89,8 @@ servers don't need the mod. The growth formula is the one the
 client's CropsNH weed settings, which match the server's unless the server changed them. Neighbors are read from the
 client's copies of the crop sticks, which CropsNH sends again when a crop is planted, grows a stage or is scanned with a
 Plant Lens; a neighbor scanned with a GT scanner counts once it next updates.
+The breeding prediction uses CropsNH's mutations, which the client has too, and the client's breeding and weed
+settings.
 
 ## Requirements
 

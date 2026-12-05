@@ -8,6 +8,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 
+import com.cultivate.cropsnhanalyzer.config.BreedingConfig;
 import com.cultivate.cropsnhanalyzer.config.LineMode;
 
 import mcp.mobius.waila.api.IWailaConfigHandler;
@@ -43,14 +44,21 @@ public class CropGrowthProvider implements IWailaDataProvider {
             CropTooltip.colorStatsLine(crop, currentTip);
             currentTip.addAll(CropTooltip.lines(crop, LineMode.ALWAYS));
         }
+        BreedingReading breeding = breeding(accessor);
+        if (breeding != null) {
+            currentTip.addAll(BreedingTooltip.lines(breeding, LineMode.ALWAYS));
+        }
         return currentTip;
     }
 
     @Override
     public boolean hasWailaAdvancedBody(ItemStack itemStack, IWailaDataAccessor accessor, IWailaConfigHandler config) {
         CropReading crop = CropReading.of(accessor);
+        BreedingReading breeding = breeding(accessor);
         return crop != null && !CropTooltip.lines(crop, LineMode.SHIFT)
-            .isEmpty();
+            .isEmpty() || breeding != null
+                && !BreedingTooltip.lines(breeding, LineMode.SHIFT)
+                    .isEmpty();
     }
 
     @Override
@@ -60,7 +68,16 @@ public class CropGrowthProvider implements IWailaDataProvider {
         if (crop != null) {
             currentTip.addAll(CropTooltip.lines(crop, LineMode.SHIFT));
         }
+        BreedingReading breeding = breeding(accessor);
+        if (breeding != null) {
+            currentTip.addAll(BreedingTooltip.lines(breeding, LineMode.SHIFT));
+        }
         return currentTip;
+    }
+
+    /** The breeding prediction for an empty cross crop stick, unless it's turned off. */
+    private static BreedingReading breeding(IWailaDataAccessor accessor) {
+        return BreedingConfig.showBreeding ? BreedingReading.of(accessor) : null;
     }
 
     @Override

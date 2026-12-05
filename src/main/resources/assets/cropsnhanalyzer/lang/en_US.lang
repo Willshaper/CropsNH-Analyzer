@@ -1,6 +1,13 @@
 # Options screen categories
 cropsnhanalyzer.config.lines=Tooltip Lines
 cropsnhanalyzer.config.style=Tooltip Style
+cropsnhanalyzer.config.breeding=Breeding Prediction
+
+# Controls
+key.categories.cropsnhanalyzer=CropsNH Analyzer
+key.cropsnhanalyzer.toggleBreeding=Toggle Breeding Prediction
+cropsnhanalyzer.breeding.toggledOn=Breeding prediction: on
+cropsnhanalyzer.breeding.toggledOff=Breeding prediction: off
 
 # Tooltip lines. Each one shows always, only while Waila's "Expand Tooltip" key is held, or never (mod options).
 cropsnhanalyzer.total=Total: %1$s / %2$s
@@ -31,3 +38,20 @@ cropsnhanalyzer.fullGrowth=Full growth: %1$s
 cropsnhanalyzer.ticks= (%1$s growth ticks)
 cropsnhanalyzer.weeds.later=§cWill spread weeds once grown (resistance %1$s§c stops it)
 cropsnhanalyzer.weeds.now=§cSpreading weeds: %1$s§c per growth tick (resistance %2$s§c stops it)
+
+# Empty cross crop sticks
+cropsnhanalyzer.breeding.time=Breeding: new crop in about %1$s
+cropsnhanalyzer.breeding.timeWeeds=Breeding: new crop in about %1$s (§c%2$s weeds§r)
+cropsnhanalyzer.breeding.none=Breeding: §cno crop can grow here yet
+cropsnhanalyzer.breeding.onlyWeeds=Breeding: §conly weeds can grow here
+cropsnhanalyzer.breeding.more=+%1$s more (%2$s)
+cropsnhanalyzer.breeding.moreNames=+%1$s more
+cropsnhanalyzer.breeding.moreBlocked=+%1$s more blocked
+cropsnhanalyzer.breeding.notReady=Not ready: %1$s %2$s, breeds at %3$s
+cropsnhanalyzer.breeding.stats=%1$s: growth %2$s, gain %3$s, resistance %4$s
+cropsnhanalyzer.breeding.statsAll=New crop: growth %1$s, gain %2$s, resistance %3$s
+cropsnhanalyzer.breeding.statsUnknown=%1$s: scan the parents to see its stats
+cropsnhanalyzer.breeding.labeled=%1$s: %2$s
+cropsnhanalyzer.breeding.machineOnly=Crop Breeder only
+cropsnhanalyzer.breeding.moreLight=More light
+cropsnhanalyzer.breeding.lessLight=Less light
