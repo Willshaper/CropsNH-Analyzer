@@ -1,0 +1,33 @@
+# Options screen categories
+cropsnhanalyzer.config.lines=Tooltip Lines
+cropsnhanalyzer.config.style=Tooltip Style
+
+# Tooltip lines. Each one shows always, only while Waila's "Expand Tooltip" key is held, or never (mod options).
+cropsnhanalyzer.total=Total: %1$s / %2$s
+cropsnhanalyzer.total.compared=Total: %1$s / %2$s (%3$s)
+cropsnhanalyzer.compare.upgrade=upgrade, %1$s over best neighbor
+cropsnhanalyzer.compare.weeds=%1$s over best neighbor, but spreads weeds
+cropsnhanalyzer.compare.same=same as best neighbor
+cropsnhanalyzer.compare.worse=%1$s vs best neighbor
+cropsnhanalyzer.compare.species=incorrect species
+cropsnhanalyzer.compare.stats=vs best neighbor: %1$s growth, %2$s gain, %3$s resistance
+cropsnhanalyzer.nutrients=Nutrients: %1$s / %2$s needed (%3$s speed)
+cropsnhanalyzer.sources=Sources: %1$s
+cropsnhanalyzer.source.base=%1$s base
+cropsnhanalyzer.source.water=%1$s water
+cropsnhanalyzer.source.fertilizer=%1$s fertilizer
+cropsnhanalyzer.source.sky=%1$s sky
+cropsnhanalyzer.source.biome=%1$s biome
+cropsnhanalyzer.source.humidity=%1$s biome (humidity)
+cropsnhanalyzer.likes=Likes: %1$s
+cropsnhanalyzer.speed=Speed: %1$s per growth tick
+cropsnhanalyzer.speed.mature=Speed: %1$s per growth tick, mature in %2$s
+cropsnhanalyzer.speed.paused=Speed: %1$s per growth tick, §cpaused
+cropsnhanalyzer.speed.sick=Speed: §cnone, will get sick
+cropsnhanalyzer.speed.none=Speed: §cnone, needs more nutrients
+cropsnhanalyzer.mature=Mature in %1$s
+cropsnhanalyzer.mature.paused=Maturing: §cpaused
+cropsnhanalyzer.fullGrowth=Full growth: %1$s
+cropsnhanalyzer.ticks= (%1$s growth ticks)
+cropsnhanalyzer.weeds.later=§cWill spread weeds once grown (resistance %1$s§c stops it)
+cropsnhanalyzer.weeds.now=§cSpreading weeds: %1$s§c per growth tick (resistance %2$s§c stops it)

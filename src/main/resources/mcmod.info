@@ -1,0 +1,17 @@
+[
+  {
+    "modid": "cropsnhanalyzer",
+    "name": "CropsNH Analyzer",
+    "description": "Adds growth stats for CropsNH crops to the Waila tooltip: the stat total and whether the crop is an upgrade over its neighbors, time to maturity and a warning for crops that spread weeds. Hold Shift (Waila's Expand Tooltip key) for the stats against the best neighbor, the nutrient score, growth speed and where the nutrients come from. Each line can be set to always, Shift only or hidden in the mod options. Client-side; servers do not need it.",
+    "version": "${modVersion}",
+    "mcversion": "1.7.10",
+    "authorList": [
+      "Willshaper"
+    ],
+    "dependencies": [
+      "cropsnh",
+      "Waila",
+      "gtnhlib"
+    ]
+  }
+]
