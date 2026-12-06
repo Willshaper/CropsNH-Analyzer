@@ -12,6 +12,7 @@ import com.cultivate.cropsnhanalyzer.GrowthMath;
 import com.cultivate.cropsnhanalyzer.NutrientBreakdown;
 import com.cultivate.cropsnhanalyzer.StatCompare;
 import com.cultivate.cropsnhanalyzer.WeedMath;
+import com.cultivate.cropsnhanalyzer.api.CropCollection;
 import com.cultivate.cropsnhanalyzer.config.LineMode;
 import com.cultivate.cropsnhanalyzer.config.LinesConfig;
 import com.cultivate.cropsnhanalyzer.config.StyleConfig;
@@ -45,6 +46,9 @@ final class CropTooltip {
         // CropsNH hides the stats until the seed is scanned.
         boolean analyzed = crop.stats.isAnalyzed();
 
+        if (LinesConfig.notCollected == view && CropCollection.isMissing(crop.card)) {
+            lines.add(notCollectedLine());
+        }
         if (analyzed && LinesConfig.statTotal == view) {
             lines.add(totalLine(crop));
         }
@@ -280,6 +284,13 @@ final class CropTooltip {
             "weeds.now",
             number(WeedMath.spreadChancePercent(growth, ConfigurationHandler.weedSpreadChance) + "%"),
             resistanceNeeded);
+    }
+
+    /** "New: not in your Crop Journal yet, press K to add it". */
+    private static String notCollectedLine() {
+        String key = CropCollection.addKey();
+        return key == null ? translate("collection.missing", CropCollection.name())
+            : translate("collection.missingKey", CropCollection.name(), number(key));
     }
 
     static String translate(String key, Object... args) {

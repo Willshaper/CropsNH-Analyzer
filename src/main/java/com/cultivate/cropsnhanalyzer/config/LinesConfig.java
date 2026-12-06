@@ -70,4 +70,10 @@ public class LinesConfig {
     @Config.DefaultEnum("SHIFT")
     @Config.Name("Full Growth Time")
     public static LineMode fullGrowth = LineMode.SHIFT;
+
+    @Config.Order(9)
+    @Config.Comment("With a crop collection mod such as Crop Journal: a line on planted crops that aren't in the collection yet, with the key that adds them. Without one, the line never shows.")
+    @Config.DefaultEnum("ALWAYS")
+    @Config.Name("Not in Collection")
+    public static LineMode notCollected = LineMode.ALWAYS;
 }

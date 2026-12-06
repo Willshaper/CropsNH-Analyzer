@@ -9,6 +9,7 @@ import java.util.Map;
 import net.minecraft.util.EnumChatFormatting;
 
 import com.cultivate.cropsnhanalyzer.BreedingMath;
+import com.cultivate.cropsnhanalyzer.api.CropCollection;
 import com.cultivate.cropsnhanalyzer.config.BreedingConfig;
 import com.cultivate.cropsnhanalyzer.config.LineMode;
 
@@ -75,8 +76,33 @@ final class BreedingTooltip {
             return CropTooltip.translate(weeds > 0.0 ? "breeding.onlyWeeds" : "breeding.none");
         }
         String time = CropTooltip.duration((int) Math.round(reading.averageGrowthTicks()));
-        return weeds > 0.0 ? CropTooltip.translate("breeding.timeWeeds", time, BreedingMath.formatPercent(weeds))
+        String line = weeds > 0.0 ? CropTooltip.translate("breeding.timeWeeds", time, BreedingMath.formatPercent(weeds))
             : CropTooltip.translate("breeding.time", time);
+        return markNew() ? line + newShare(reading) : line;
+    }
+
+    /** Whether crops missing from a crop collection get marked. */
+    private static boolean markNew() {
+        return BreedingConfig.markNewCrops && CropCollection.isActive();
+    }
+
+    /** " new" after a crop that isn't in the crop collection yet. */
+    private static String newMark(BreedingReading.Entry entry) {
+        return markNew() && CropCollection.isMissing(entry.card)
+            ? " " + CropTooltip.colored(EnumChatFormatting.AQUA, CropTooltip.translate("collection.new"))
+            : "";
+    }
+
+    /** " (40% new for you)": the share of new crops that aren't in the crop collection. */
+    private static String newShare(BreedingReading reading) {
+        double share = 0.0;
+        for (BreedingReading.Entry entry : reading.possible) {
+            if (CropCollection.isMissing(entry.card)) share += reading.share(entry);
+        }
+        return share <= 0.0 ? CropTooltip.translate("collection.noneNew")
+            : CropTooltip.translate(
+                "collection.newShare",
+                CropTooltip.colored(EnumChatFormatting.AQUA, BreedingMath.formatPercent(share)));
     }
 
     /** The possible crops that get a line, highest chance first. */
@@ -94,6 +120,7 @@ final class BreedingTooltip {
                 INDENT + CropTooltip.number(BreedingMath.formatPercent(reading.share(entry)))
                     + " "
                     + entry.name()
+                    + newMark(entry)
                     + requirements(entry.requirements));
         }
         for (BreedingReading.Entry entry : reading.possible.subList(shown.size(), reading.possible.size())) {

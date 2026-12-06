@@ -76,4 +76,10 @@ public class BreedingConfig {
     @Config.DefaultString("B")
     @Config.Name("Sub-soil Label")
     public static String subSoilLabel = "B";
+
+    @Config.Order(10)
+    @Config.Comment("With a crop collection mod such as Crop Journal: crops that aren't in the collection yet are marked new, and the time line says how many of the new crops would be new for you.")
+    @Config.DefaultBoolean(true)
+    @Config.Name("Mark New Crops")
+    public static boolean markNewCrops = true;
 }

@@ -66,6 +66,13 @@ Hold Shift for:
 Turn it on or off in the options, or with the *Toggle Breeding Prediction* key (unbound by default; set it under
 Controls, CropsNH Analyzer).
 
+## With Crop Journal
+
+With [Crop Journal](https://github.com/Willshaper/Crop-Journal-NH) installed, the tooltip marks crops that aren't in
+your journal yet. A planted crop gets a *New: not in your Crop Journal yet* line, with the key that adds it. On a cross
+crop stick, the possible crops that would be new are marked *new*, and the time line says how many of them are new for
+you. Turn them off with *Not in Collection* (Tooltip Lines) and *Mark New Crops* (Breeding Prediction).
+
 ## Options
 
 The mod list's *Config* button (or `config/cropsnhanalyzer.cfg`) has three pages:

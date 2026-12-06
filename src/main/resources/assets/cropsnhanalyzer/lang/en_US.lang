@@ -55,3 +55,9 @@ cropsnhanalyzer.breeding.labeled=%1$s: %2$s
 cropsnhanalyzer.breeding.machineOnly=Crop Breeder only
 cropsnhanalyzer.breeding.moreLight=More light
 cropsnhanalyzer.breeding.lessLight=Less light
+
+cropsnhanalyzer.collection.missing=§bNew: not in your %1$s yet
+cropsnhanalyzer.collection.missingKey=§bNew: not in your %1$s yet§r, press %2$s to add it
+cropsnhanalyzer.collection.new=new
+cropsnhanalyzer.collection.newShare= (%1$s new for you)
+cropsnhanalyzer.collection.noneNew= (none new for you)
