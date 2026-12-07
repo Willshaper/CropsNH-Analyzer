@@ -82,4 +82,11 @@ public class BreedingConfig {
     @Config.DefaultBoolean(true)
     @Config.Name("Mark New Crops")
     public static boolean markNewCrops = true;
+
+    @Config.Order(11)
+    @Config.Comment("With Mark New Crops: possible crops that would be new for you still get a line past Max Crops Shown, up to this many more. 0 sums them up with the rest.")
+    @Config.DefaultInt(5)
+    @Config.RangeInt(min = 0, max = 20)
+    @Config.Name("Max New Crops Shown")
+    public static int maxNewEntries = 5;
 }

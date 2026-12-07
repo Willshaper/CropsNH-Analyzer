@@ -48,8 +48,9 @@ CropsNH picks a new crop:
 - **Breeding**: the average time until something grows on the stick, and the chance that it's weeds while the stick
   has no Weed-EX.
 - **Possible crops**: each crop that can grow here with its chance, highest first. Past *Max Crops Shown* (3) the rest
-  are summed up, like `+20 more (18%)`. A crop that can grow has everything it needs in place already; turn off *Hide
-  What's In Place* to see it anyway, in green, like `95% Coppon (T: Stone, B: Copper)`.
+  are summed up, like `+20 more (18%)`; crops that would be new for you still get a line (see below). A crop that can
+  grow has everything it needs in place already; turn off *Hide What's In Place* to see it anyway, in green, like
+  `95% Coppon (T: Stone, B: Copper)`.
 
 Hold Shift for:
 
@@ -71,7 +72,8 @@ Controls, CropsNH Analyzer).
 With [Crop Journal](https://github.com/Willshaper/Crop-Journal-NH) installed, the tooltip marks crops that aren't in
 your journal yet. A planted crop gets a *New: not in your Crop Journal yet* line, with the key that adds it. On a cross
 crop stick, the possible crops that would be new are marked *new*, and the time line says how many of them are new for
-you. Turn them off with *Not in Collection* (Tooltip Lines) and *Mark New Crops* (Breeding Prediction).
+you. They get a line even past *Max Crops Shown*, up to *Max New Crops Shown* (5) more. Turn the marks off with *Not in
+Collection* (Tooltip Lines) and *Mark New Crops* (Breeding Prediction).
 
 ## Options
 
@@ -85,8 +87,9 @@ The mod list's *Config* button (or `config/cropsnhanalyzer.cfg`) has three pages
   source against the most it can give (like `14/28 biome`), red for sources that give nothing, growth tick counts
   next to the times, and Same Species Only.
 - **Breeding Prediction**: the prediction on or off, each of its lines ALWAYS, SHIFT or HIDDEN, how many lines each
-  list shows (*Max Crops Shown*, 3), *Hide What's In Place* (on by default; leaves out the blocks that are already
-  there, so only what's missing shows) and the `T` and `B` labels (any text, or empty for none).
+  list shows (*Max Crops Shown*, 3), how many crops new for you get a line past that (*Max New Crops Shown*, 5), *Hide
+  What's In Place* (on by default; leaves out the blocks that are already there, so only what's missing shows) and the
+  `T` and `B` labels (any text, or empty for none).
 
 ## How it works
 

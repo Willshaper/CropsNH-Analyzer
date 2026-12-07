@@ -105,9 +105,23 @@ final class BreedingTooltip {
                 CropTooltip.colored(EnumChatFormatting.AQUA, BreedingMath.formatPercent(share)));
     }
 
-    /** The possible crops that get a line, highest chance first. */
+    /**
+     * The possible crops that get a line, highest chance first: the likeliest ones, then the less likely ones that
+     * would be new for the player, so a new crop never hides in the sum.
+     */
     private static List<BreedingReading.Entry> shown(BreedingReading reading) {
-        return reading.possible.subList(0, Math.min(reading.possible.size(), BreedingConfig.maxEntries));
+        List<BreedingReading.Entry> shown = new ArrayList<>();
+        int newShown = 0;
+
+        for (BreedingReading.Entry entry : reading.possible) {
+            if (shown.size() < BreedingConfig.maxEntries) {
+                shown.add(entry);
+            } else if (newShown < BreedingConfig.maxNewEntries && markNew() && CropCollection.isMissing(entry.card)) {
+                shown.add(entry);
+                newShown++;
+            }
+        }
+        return shown;
     }
 
     /** Possible crops, highest chance first, the rest summed up past the limit. */
@@ -123,8 +137,8 @@ final class BreedingTooltip {
                     + newMark(entry)
                     + requirements(entry.requirements));
         }
-        for (BreedingReading.Entry entry : reading.possible.subList(shown.size(), reading.possible.size())) {
-            rest += reading.share(entry);
+        for (BreedingReading.Entry entry : reading.possible) {
+            if (!shown.contains(entry)) rest += reading.share(entry);
         }
         if (reading.possible.size() > shown.size()) {
             lines.add(
