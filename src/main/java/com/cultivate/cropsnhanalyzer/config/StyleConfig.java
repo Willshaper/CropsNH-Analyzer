@@ -29,30 +29,36 @@ public class StyleConfig {
     public static boolean colorStatsLine = true;
 
     @Config.Order(2)
+    @Config.Comment("Color the fertilizer, water and Weed-EX numbers in CropsNH's Soil line: green at their best, yellow when they work but could be better, red when they hurt. Water is green from 91 (the full nutrient bonus). Fertilizer is red below 50 (new crops can lose stats) and green from 101 (new crops can only gain stats), following CropsNH's breeding thresholds. Weed-EX is green when there's any or the stick doesn't need it, and red at 0 when the stick can get weeds (an empty stick) or sickness (a crop below resistance 31 next to a crop that spreads weeds, a weed plant or a sick crop).")
+    @Config.DefaultBoolean(true)
+    @Config.Name("Color Soil Line")
+    public static boolean colorSoilLine = true;
+
+    @Config.Order(3)
     @Config.Comment("Turn the growth stat in CropsNH's Stats line red when the crop spreads weeds once grown, even at 31.")
     @Config.DefaultBoolean(true)
     @Config.Name("Red Growth Stat")
     public static boolean redGrowthStat = true;
 
-    @Config.Order(3)
+    @Config.Order(4)
     @Config.Comment("Show each nutrient source against the most it can give, like 14/28 biome, instead of +14 biome.")
     @Config.DefaultBoolean(false)
     @Config.Name("Show Source Maximums")
     public static boolean showSourceMaximums = false;
 
-    @Config.Order(4)
+    @Config.Order(5)
     @Config.Comment("Draw nutrient sources that give nothing (no water, no sky access...) in red.")
     @Config.DefaultBoolean(true)
     @Config.Name("Red Empty Sources")
     public static boolean redEmptySources = true;
 
-    @Config.Order(5)
+    @Config.Order(6)
     @Config.Comment("Add the number of growth ticks to the times, like 26s (2 growth ticks).")
     @Config.DefaultBoolean(false)
     @Config.Name("Show Growth Ticks")
     public static boolean showGrowthTicks = false;
 
-    @Config.Order(6)
+    @Config.Order(7)
     @Config.Comment("Compare a crop only with neighbors of the same crop. When every scanned neighbor is another crop (breeding spruce and getting oak), the Total line says incorrect species instead of upgrade. Leave off when crossbreeding for new crops.")
     @Config.DefaultBoolean(false)
     @Config.Name("Same Species Only")

@@ -10,6 +10,7 @@ import net.minecraft.world.World;
 
 import com.cultivate.cropsnhanalyzer.config.BreedingConfig;
 import com.cultivate.cropsnhanalyzer.config.LineMode;
+import com.gtnewhorizon.cropsnh.tileentity.TileEntityCropSticks;
 
 import mcp.mobius.waila.api.IWailaConfigHandler;
 import mcp.mobius.waila.api.IWailaDataAccessor;
@@ -40,6 +41,9 @@ public class CropGrowthProvider implements IWailaDataProvider {
     public List<String> getWailaBody(ItemStack itemStack, List<String> currentTip, IWailaDataAccessor accessor,
         IWailaConfigHandler config) {
         CropReading crop = CropReading.of(accessor);
+        if (accessor.getTileEntity() instanceof TileEntityCropSticks te && accessor.getNBTData() != null) {
+            CropTooltip.colorSoilLine(te, accessor.getNBTData(), currentTip);
+        }
         if (crop != null) {
             CropTooltip.colorStatsLine(crop, currentTip);
             currentTip.addAll(CropTooltip.lines(crop, LineMode.ALWAYS));

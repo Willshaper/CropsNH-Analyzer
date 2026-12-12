@@ -1,27 +1,40 @@
 package com.cultivate.cropsnhanalyzer.waila;
 
+import static com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil.formatNumber;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraftforge.common.BiomeDictionary;
+import net.minecraftforge.common.util.Constants.NBT;
 
 import com.cultivate.cropsnhanalyzer.GrowthMath;
 import com.cultivate.cropsnhanalyzer.NutrientBreakdown;
+import com.cultivate.cropsnhanalyzer.SoilLevel;
 import com.cultivate.cropsnhanalyzer.StatCompare;
 import com.cultivate.cropsnhanalyzer.WeedMath;
 import com.cultivate.cropsnhanalyzer.api.CropCollection;
 import com.cultivate.cropsnhanalyzer.config.LineMode;
 import com.cultivate.cropsnhanalyzer.config.LinesConfig;
 import com.cultivate.cropsnhanalyzer.config.StyleConfig;
+import com.gtnewhorizon.cropsnh.api.ICropCard;
+import com.gtnewhorizon.cropsnh.api.ICropStickTile;
+import com.gtnewhorizon.cropsnh.api.ISeedData;
 import com.gtnewhorizon.cropsnh.api.ISeedStats;
+import com.gtnewhorizon.cropsnh.crops.CropMigrator;
+import com.gtnewhorizon.cropsnh.farming.SeedData;
 import com.gtnewhorizon.cropsnh.handler.ConfigurationHandler;
 import com.gtnewhorizon.cropsnh.reference.Constants;
+import com.gtnewhorizon.cropsnh.reference.Names;
+import com.gtnewhorizon.cropsnh.tileentity.TileEntityCropSticks;
 
 /**
- * Builds this mod's tooltip lines for a crop stick, following the line and style options.
+ * Builds this mod's tooltip lines for a crop stick, following the line and style options, and colors the numbers in
+ * CropsNH's Stats and Soil lines.
  *
  * <p>
  * Lines come in a fixed order: stat total, neighbor comparison, nutrients, sources, liked biomes, speed and time to
@@ -35,6 +48,8 @@ final class CropTooltip {
     private static final String LANG_PREFIX = "cropsnhanalyzer.";
     /** CropsNH's lang key for its "Stats -- Growth: 1 Gain: 2 Resistance: 3" line. */
     private static final String CROPSNH_STATS_KEY = "cropsnh_tooltip.plantLens.stats";
+    /** CropsNH's lang key for its "Soil -- Fertilizer: 1 Water: 2 Weed-EX: 3" line. */
+    private static final String CROPSNH_SOIL_KEY = "cropsnh_tooltip.plantLens.soil";
     private static final String LIST_SEPARATOR = ", ";
     private static final int PERCENT = 100;
 
@@ -103,6 +118,98 @@ final class CropTooltip {
                 redGrowth ? colored(EnumChatFormatting.RED, stats.getGrowth()) : stat(stats.getGrowth()),
                 stat(stats.getGain()),
                 stat(stats.getResistance())));
+    }
+
+    /**
+     * Colors the numbers in CropsNH's Soil line by how good they are: green, yellow or red (see {@link SoilLevel}).
+     * Shows on empty crop sticks too. Leaves the tooltip alone when the line isn't there as expected.
+     */
+    static void colorSoilLine(TileEntityCropSticks te, NBTTagCompound nbt, List<String> tip) {
+        int fertilizer;
+        int water;
+        int weedEx;
+        int index;
+
+        if (!StyleConfig.colorSoilLine) return;
+        // The same numbers CropsNH's provider reads, 0 until the server's answer arrives.
+        fertilizer = nbt.getInteger(Names.NBT.fertilizer);
+        water = nbt.getInteger(Names.NBT.water);
+        weedEx = nbt.getInteger(Names.NBT.weedEX);
+        index = tip.indexOf(
+            StatCollector.translateToLocalFormatted(
+                CROPSNH_SOIL_KEY,
+                formatNumber(fertilizer),
+                formatNumber(water),
+                formatNumber(weedEx)));
+        if (index < 0) return;
+        tip.set(
+            index,
+            StatCollector.translateToLocalFormatted(
+                CROPSNH_SOIL_KEY,
+                soilNumber(
+                    SoilLevel.fertilizer(
+                        fertilizer,
+                        ConfigurationHandler.medFertilizerBreedingThreshold,
+                        ConfigurationHandler.highFertilizerBreedingThreshold),
+                    fertilizer),
+                soilNumber(SoilLevel.water(water), water),
+                soilNumber(SoilLevel.weedEx(weedEx, needsWeedEx(te, nbt)), weedEx)));
+    }
+
+    /**
+     * Whether weeds or sickness can reach the crop stick: weeds grow on empty sticks by themselves, and a crop gets
+     * sick
+     * from a neighbor that spreads weeds or is sick, unless its resistance is at the maximum. An unscanned crop counts
+     * as below the maximum, so the color doesn't give its resistance away.
+     */
+    private static boolean needsWeedEx(TileEntityCropSticks te, NBTTagCompound nbt) {
+        ISeedData seed;
+        ISeedStats stats;
+
+        if (te.hasWeed()) return false;
+        if (!te.hasCrop()) return true;
+        seed = nbt.hasKey(Names.NBT.crop, NBT.TAG_COMPOUND) ? new SeedData(nbt.getCompoundTag(Names.NBT.crop))
+            : te.getSeed();
+        if (seed == null || seed.getCrop() instanceof CropMigrator) return false;
+        stats = seed.getStats();
+        if (stats.isAnalyzed() && stats.getResistance() >= Constants.MAX_SEED_STAT) return false;
+        return hasSickeningNeighbor(te);
+    }
+
+    /**
+     * Whether a crop on the 4 sides can make this one sick: a weed plant, a crop that spreads weeds or a sick crop.
+     * Read
+     * from the client's copies of the neighbors, the same ones the Total line compares with.
+     */
+    private static boolean hasSickeningNeighbor(TileEntityCropSticks te) {
+        for (ICropStickTile neighbor : te.getNeighbours()) {
+            ISeedData seed = neighbor.getSeed();
+            ICropCard card;
+
+            if (!neighbor.hasCrop() || seed == null) continue;
+            // A young weed spreads once it's half grown.
+            if (neighbor.hasWeed() || neighbor.isSick()) return true;
+            card = seed.getCrop();
+            if (card != null && card.spreadsWeeds(neighbor)) return true;
+        }
+        return false;
+    }
+
+    private static String soilNumber(SoilLevel level, int value) {
+        EnumChatFormatting color;
+
+        switch (level) {
+            case GOOD:
+                color = EnumChatFormatting.GREEN;
+                break;
+            case BAD:
+                color = EnumChatFormatting.RED;
+                break;
+            default:
+                color = EnumChatFormatting.YELLOW;
+                break;
+        }
+        return colored(color, formatNumber(value));
     }
 
     /** One seed stat for the Stats line: green at the maximum (31), otherwise in the number color. */

@@ -20,6 +20,17 @@ Look at a planted crop and Waila shows, under CropsNH's own lines:
 
 The numbers in CropsNH's own Stats line get colored too: gold, or green when a stat is at its maximum of 31.
 
+So do the numbers in its Soil line, on empty crop sticks as well: green at their best, yellow when they work but could
+be better, red when they hurt.
+
+- **Fertilizer**: red below 50, when new crops bred or spread from this one can lose stats. Yellow from 50, green from
+  101, when they can only keep or gain stats. Fertilizer by hand stops at 100, so green takes a Crop Manager. The
+  limits are CropsNH's breeding thresholds from its config.
+- **Water**: red at 0, yellow up to 90, green from 91, which gives the full nutrient bonus (one point per 10 water).
+- **Weed-EX**: green when there's any, or when the stick doesn't need it. At 0 it's red when weeds can grow on the
+  stick (an empty stick, single or cross) or the crop on it can get sick: a crop gets sick from a neighbor that spreads
+  weeds, a weed plant or a sick crop, unless its resistance is 31.
+
 Hold Shift (Waila's *Expand Tooltip* key) for:
 
 ![The same tooltip with Shift held](docs/tooltip-shift.png)
@@ -83,7 +94,8 @@ The mod list's *Config* button (or `config/cropsnhanalyzer.cfg`) has three pages
   mature share a line when they show in the same view; the warning for a crop that can't grow shows with whichever of
   the two shows more.
 - **Tooltip Style**: the number color (gold by default, or any Minecraft text color, or NONE), coloring CropsNH's
-  Stats line (growth, gain and resistance in the number color, green at the maximum of 31), the red growth stat, each
+  Stats line (growth, gain and resistance in the number color, green at the maximum of 31), coloring its Soil line
+  (fertilizer, water and Weed-EX in green, yellow or red), the red growth stat, each
   source against the most it can give (like `14/28 biome`), red for sources that give nothing, growth tick counts
   next to the times, and Same Species Only.
 - **Breeding Prediction**: the prediction on or off, each of its lines ALWAYS, SHIFT or HIDDEN, how many lines each

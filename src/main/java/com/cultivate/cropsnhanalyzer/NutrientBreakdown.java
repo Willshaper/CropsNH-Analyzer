@@ -66,7 +66,7 @@ public final class NutrientBreakdown {
         return new NutrientBreakdown(water, fertilizer, skyAccess, likedTags, humidity);
     }
 
-    private static int storageBonus(int storage, int maxBonusAt) {
+    static int storageBonus(int storage, int maxBonusAt) {
         return (Math.min(maxBonusAt, storage) + STORAGE_PER_NUTRIENT - 1) / STORAGE_PER_NUTRIENT;
     }
 
