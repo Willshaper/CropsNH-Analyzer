@@ -1,0 +1,63 @@
+# Options screen categories
+cropsnhanalyzer.config.lines=Tooltip 行
+cropsnhanalyzer.config.style=Tooltip 样式
+cropsnhanalyzer.config.breeding=育种预测
+
+# Controls
+key.categories.cropsnhanalyzer=CropsNH 分析器（CropsNH Analyzer）
+key.cropsnhanalyzer.toggleBreeding=开关育种预测
+cropsnhanalyzer.breeding.toggledOn=育种预测：已开启
+cropsnhanalyzer.breeding.toggledOff=育种预测：已关闭
+
+# Tooltip lines. Each one shows always, only while Waila's "Expand Tooltip" key is held, or never (mod options).
+cropsnhanalyzer.total=总计：%1$s / %2$s
+cropsnhanalyzer.total.compared=总计：%1$s / %2$s（%3$s）
+cropsnhanalyzer.compare.upgrade=升级，%1$s 较最佳相邻作物
+cropsnhanalyzer.compare.weeds=%1$s 较最佳相邻作物，但会传播杂草
+cropsnhanalyzer.compare.same=与最佳相邻作物相同
+cropsnhanalyzer.compare.worse=%1$s 较最佳相邻作物
+cropsnhanalyzer.compare.species=物种不符
+cropsnhanalyzer.compare.stats=对比最佳相邻作物：%1$s 生长，%2$s 产量，%3$s 抗性
+cropsnhanalyzer.nutrients=养分：%1$s / 需要 %2$s（%3$s 速度）
+cropsnhanalyzer.sources=来源：%1$s
+cropsnhanalyzer.source.base=%1$s 基础
+cropsnhanalyzer.source.water=%1$s 水
+cropsnhanalyzer.source.fertilizer=%1$s 肥料
+cropsnhanalyzer.source.sky=%1$s 天空
+cropsnhanalyzer.source.biome=%1$s 群系
+cropsnhanalyzer.source.humidity=%1$s 群系（湿度）
+cropsnhanalyzer.likes=喜好：%1$s
+cropsnhanalyzer.speed=速度：%1$s 每生长刻
+cropsnhanalyzer.speed.mature=速度：%1$s 每生长刻，成熟还需 %2$s
+cropsnhanalyzer.speed.paused=速度：%1$s 每生长刻，§c已暂停
+cropsnhanalyzer.speed.sick=速度：§c无，将会生病
+cropsnhanalyzer.speed.none=速度：§c无，养分不足
+cropsnhanalyzer.mature=成熟还需 %1$s
+cropsnhanalyzer.mature.paused=成熟进度：§c已暂停
+cropsnhanalyzer.fullGrowth=完全长成：%1$s
+cropsnhanalyzer.ticks=（%1$s 生长刻）
+cropsnhanalyzer.weeds.later=§c成熟后会传播杂草（抗性 %1$s§c 即可阻止）
+cropsnhanalyzer.weeds.now=§c正在传播杂草：%1$s§c 每生长刻（抗性 %2$s§c 即可阻止）
+
+# Empty cross crop sticks
+cropsnhanalyzer.breeding.time=育种：新作物约需 %1$s
+cropsnhanalyzer.breeding.timeWeeds=育种：新作物约需 %1$s（§c%2$s 杂草§r）
+cropsnhanalyzer.breeding.none=育种：§c这里还长不出任何作物
+cropsnhanalyzer.breeding.onlyWeeds=育种：§c这里只能长出杂草
+cropsnhanalyzer.breeding.more=+%1$s 种（%2$s）
+cropsnhanalyzer.breeding.moreNames=+%1$s 种
+cropsnhanalyzer.breeding.moreBlocked=+%1$s 种受阻
+cropsnhanalyzer.breeding.notReady=尚未就绪：%1$s %2$s，育种需 %3$s
+cropsnhanalyzer.breeding.stats=%1$s：生长 %2$s，产量 %3$s，抗性 %4$s
+cropsnhanalyzer.breeding.statsAll=新作物：生长 %1$s，产量 %2$s，抗性 %3$s
+cropsnhanalyzer.breeding.statsUnknown=%1$s：扫描亲本后可查看其属性
+cropsnhanalyzer.breeding.labeled=%1$s：%2$s
+cropsnhanalyzer.breeding.machineOnly=仅限作物培育机
+cropsnhanalyzer.breeding.moreLight=需要更多光照
+cropsnhanalyzer.breeding.lessLight=需要更少光照
+
+cropsnhanalyzer.collection.missing=§b新作物：尚未收录到你的%1$s
+cropsnhanalyzer.collection.missingKey=§b新作物：尚未收录到你的%1$s§r，按 %2$s 添加
+cropsnhanalyzer.collection.new=[新]
+cropsnhanalyzer.collection.newShare=（ %1$s 概率是新作物）
+cropsnhanalyzer.collection.noneNew=（无新作物）
